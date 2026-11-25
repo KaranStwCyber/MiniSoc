@@ -1,0 +1,44 @@
+# MiniSOC Default Configuration
+app:
+  name: minisoc
+  host_name: local-host
+  poll_interval_seconds: 15
+  max_line_length: 4096
+
+paths:
+  rules_dir: rules
+  data_dir: data
+  checkpoint_file: data/collector_checkpoint.json
+  auth_log_path: /var/log/auth.log
+  watched_files:
+    - /etc/passwd
+    - /etc/sudoers
+    - /etc/crontab
+
+database:
+  url: sqlite:///data/minisoc.db
+
+api:
+  host: 127.0.0.1
+  port: 8000
+
+intel:
+  timeout_seconds: 10
+  stale_after_days: 30
+  feeds:
+    feodo_tracker: https://feodotracker.abuse.ch/downloads/ipblocklist.txt
+    tor_exits: https://check.torproject.org/torbulkexitlist
+    spamhaus_drop: https://www.spamhaus.org/drop/drop.txt
+
+ai:
+  enabled: true
+  provider: ollama
+  ollama_url: http://127.0.0.1:11434
+  model: qwen2.5:1.5b
+  base_url: ""
+  timeout_seconds: 30
+  max_evidence_events: 30
+  max_message_chars: 300
+
+detection:
+  dedup_window_seconds: 300
