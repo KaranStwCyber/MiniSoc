@@ -59,6 +59,7 @@ flowchart LR
 | **R7** | Source connects to 20+ distinct ports within 1 minute | Threshold | Medium | `T1046` Network Service Discovery |
 | **R8** | Connection involving a threat-intel listed IP | Enrichment | High | `T1071` Application Layer Protocol |
 | **R9** | Cron, sudoers, passwd, or `authorized_keys` modified | Match | High | `T1053.003`, `T1098.004` |
+| **R10** | 10+ failed web/API auth attempts (HTTP 401/403) in 2 minutes | Threshold | Medium | `T1110.001` Password Guessing |
 
 *\*R2 escalates to Critical when the source IP matches an active threat intelligence IOC.*
 
