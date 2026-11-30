@@ -1,0 +1,5 @@
+# Sample Feodo Tracker style blocklist fixture
+# Comment line
+203.0.113.9
+198.51.100.66 # C2 node
+192.0.2.55 ; SBL999
