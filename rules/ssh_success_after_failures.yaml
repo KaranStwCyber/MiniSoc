@@ -1,0 +1,25 @@
+id: R2
+name: SSH Brute Force Followed by Successful Login
+description: Detects a successful SSH login from an IP that had 10 or more failures within the preceding 10 minutes.
+enabled: true
+type: sequence
+severity: high
+mitre:
+  - T1110 Brute Force
+  - T1078 Valid Accounts
+entity_field: source_ip
+window_seconds: 600
+first_step:
+  min_count: 10
+  conditions:
+    event_action: ssh_login
+    event_outcome: failure
+then_step:
+  conditions:
+    event_action: ssh_login
+    event_outcome: success
+false_positive_notes: A legitimate admin locked out repeatedly who finally enters the right credential.
+recommended_response:
+  - Confirm out-of-band with the account owner if the login was legitimate.
+  - Inspect subsequent commands, sudo usage, and newly created users or SSH keys.
+  - Rotate credentials and revoke active sessions if unauthorized.

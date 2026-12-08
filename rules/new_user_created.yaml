@@ -1,0 +1,16 @@
+id: R4
+name: New Local User Account Created
+description: Detects creation of a new local user account via useradd.
+enabled: true
+type: match
+severity: medium
+mitre:
+  - T1136.001 Create Account - Local Account
+entity_field: user_name
+conditions:
+  event_action: user_created
+  event_outcome: success
+false_positive_notes: Legitimate provisioning scripts, package installations creating service users, or onboarding.
+recommended_response:
+  - Confirm the new account aligns with an approved change ticket or package install.
+  - Check whether the account has a login shell or was added to privileged groups.

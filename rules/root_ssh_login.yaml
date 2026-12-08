@@ -1,0 +1,17 @@
+id: R3
+name: Successful Root SSH Login
+description: Detects a direct successful SSH login as the root user.
+enabled: true
+type: match
+severity: high
+mitre:
+  - T1078 Valid Accounts
+entity_field: source_ip
+conditions:
+  event_action: ssh_login
+  event_outcome: success
+  user_name: root
+false_positive_notes: Emergency maintenance or legacy automation if PermitRootLogin is not disabled.
+recommended_response:
+  - Verify if root SSH login is authorized for maintenance.
+  - Disable PermitRootLogin in /etc/ssh/sshd_config and require non-root sudo accounts.

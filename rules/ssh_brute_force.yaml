@@ -1,0 +1,19 @@
+id: R1
+name: SSH Brute Force Attempt
+description: Detects 10 or more failed SSH login attempts from a single source IP within 2 minutes.
+enabled: true
+type: threshold
+severity: medium
+mitre:
+  - T1110 Brute Force
+entity_field: source_ip
+window_seconds: 120
+threshold: 10
+conditions:
+  event_action: ssh_login
+  event_outcome: failure
+false_positive_notes: Automated scripts or users with misconfigured SSH keys retrying rapidly.
+recommended_response:
+  - Verify whether the source IP belongs to a known corporate VPN or jump host.
+  - Check for any subsequent successful login from the same IP.
+  - Consider blocking or rate-limiting the source IP at the host firewall.
