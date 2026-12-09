@@ -1,0 +1,19 @@
+id: R10
+name: Web or API Authentication Brute Force
+description: Detects 10 or more failed web or API authentication attempts (HTTP 401/403) from a single IP within 2 minutes.
+enabled: true
+type: threshold
+severity: medium
+mitre:
+  - T1110.001 Brute Force - Password Guessing
+entity_field: source_ip
+window_seconds: 120
+threshold: 10
+conditions:
+  event_action: web_login
+  event_outcome: failure
+false_positive_notes: Misconfigured client scripts or expired API tokens retrying rapidly.
+recommended_response:
+  - Check the targeted HTTP endpoint (/login, /api/auth) and User-Agent strings.
+  - Enable rate limiting or temporary IP blocking at your reverse proxy or WAF.
+  - Rotate exposed API keys or user credentials if a 200/302 success follows the burst.

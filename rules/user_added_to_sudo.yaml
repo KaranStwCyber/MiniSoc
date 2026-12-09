@@ -1,0 +1,19 @@
+id: R6
+name: User Added to Sudo or Wheel Group
+description: Detects adding an account to the sudo or wheel administrative group.
+enabled: true
+type: match
+severity: high
+mitre:
+  - T1098 Account Manipulation
+entity_field: user_name
+conditions:
+  event_action: user_added_to_group
+  event_outcome: success
+  message__contains_any:
+    - "group=sudo"
+    - "group=wheel"
+false_positive_notes: Authorized administrator onboarding or configuration management changes.
+recommended_response:
+  - Verify administrative approval for privilege escalation.
+  - Audit recent user creation and SSH key modifications on the same host.

@@ -1,0 +1,20 @@
+id: R7
+name: Network Port Scan Detected
+description: Detects a single source IP connecting to 20 or more distinct destination ports within 1 minute.
+enabled: true
+type: threshold
+severity: medium
+mitre:
+  - T1046 Network Service Discovery
+entity_field: source_ip
+window_seconds: 60
+threshold: 20
+distinct_field: dest_port
+conditions:
+  event_action__in:
+    - network_flow
+    - network_connection
+false_positive_notes: Authorized vulnerability scanners (Nessus, OpenVAS) or internal service discovery tools.
+recommended_response:
+  - Check if the source IP belongs to an authorized vulnerability scanner.
+  - Review targeted ports to see whether sensitive services (SSH, SMB, DBs) responded.

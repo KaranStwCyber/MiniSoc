@@ -1,0 +1,17 @@
+id: R5
+name: Sudo Used to Launch Interactive Shell
+description: Detects sudo invocations that spawn an interactive root shell (su, -i, bash, sh, zsh).
+enabled: true
+type: match
+severity: medium
+mitre:
+  - T1548.003 Abuse Elevation Control Mechanism - Sudo and Sudo Caching
+entity_field: user_name
+conditions:
+  event_action: sudo_command
+  event_outcome: success
+  message__regex: "(?:/bin/(?:ba)?sh|/bin/zsh|\\bsudo\\s+-i\\b|\\bsu\\b)"
+false_positive_notes: Administrators opening interactive root shells during interactive troubleshooting.
+recommended_response:
+  - Correlate the session with prior SSH login source IPs and user activity.
+  - Encourage audited single-command sudo usage instead of full interactive shells.

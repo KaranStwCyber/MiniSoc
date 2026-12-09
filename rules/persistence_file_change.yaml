@@ -1,0 +1,21 @@
+id: R9
+name: Persistence File Modified
+description: Detects modifications to cron jobs, sudoers, passwd, or SSH authorized_keys files.
+enabled: true
+type: match
+severity: high
+mitre:
+  - T1053.003 Scheduled Task/Job - Cron
+  - T1098.004 Account Manipulation - SSH Authorized Keys
+entity_field: file_path
+conditions:
+  event_action: persistence_file_modified
+  message__contains_any:
+    - "cron"
+    - "authorized_keys"
+    - "sudoers"
+    - "passwd"
+false_positive_notes: Legitimate package upgrades, user management, or configuration management updates.
+recommended_response:
+  - Inspect the diff or new entries added to the modified persistence file.
+  - Correlate timestamp with active SSH or sudo sessions on the host.

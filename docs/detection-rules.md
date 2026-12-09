@@ -20,6 +20,7 @@
 | `R7` | `rules/port_scan.yaml` | `threshold` | 20 distinct ports / 60s | Authorized vulnerability scanners |
 | `R8` | `rules/known_bad_ip.yaml` | `enrichment` | Active IOC match | Stale blocklist IPs or shared cloud egress |
 | `R9` | `rules/persistence_file_change.yaml` | `match` | File hash delta | Package updates touching cron/sudoers |
+| `R10` | `rules/web_brute_force.yaml` | `threshold` | 10 HTTP 401/403 / 120s | Misconfigured scripts or expired API keys |
 
 ## False-Positive Measurement
 

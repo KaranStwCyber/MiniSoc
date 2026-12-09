@@ -1,0 +1,16 @@
+id: R8
+name: Connection Involving Known Malicious IP
+description: Detects authentication or network activity involving an IP listed in synced threat intelligence feeds.
+enabled: true
+type: enrichment
+severity: high
+mitre:
+  - T1071 Application Layer Protocol
+entity_field: source_ip
+check_fields:
+  - source_ip
+  - dest_ip
+false_positive_notes: Shared hosting/CDN IPs or stale blocklist entries reassigned to legitimate providers.
+recommended_response:
+  - Review the IOC source feed and last-seen timestamp to assess indicator freshness.
+  - Inspect process name, destination port, and surrounding events for C2 or brute-force context.
