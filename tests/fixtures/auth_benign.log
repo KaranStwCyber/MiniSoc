@@ -1,0 +1,5 @@
+Nov 24 09:00:01 lab-vm-01 sshd[3001]: Accepted publickey for alice from 10.0.10.25 port 49152 ssh2
+Nov 24 09:05:10 lab-vm-01 sudo:    alice : TTY=pts/1 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/systemctl status ssh
+Nov 24 09:15:22 lab-vm-01 sshd[3020]: Failed password for bob from 10.0.10.30 port 49200 ssh2
+Nov 24 09:15:30 lab-vm-01 sshd[3021]: Accepted password for bob from 10.0.10.30 port 49201 ssh2
+Nov 24 09:30:00 lab-vm-01 sudo:      bob : TTY=pts/2 ; PWD=/home/bob ; USER=root ; COMMAND=/usr/bin/apt-get update
