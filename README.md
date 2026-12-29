@@ -10,6 +10,30 @@ A lightweight, free, open-source mini-SOC platform that ingests Linux authentica
 
 ---
 
+## Screenshots
+
+### Security Overview
+Real-time host telemetry, alert posture, normalized event mix, active processes, and threat intelligence feed coverage.
+
+![MiniSOC Security Overview](docs/images/dashboard.png)
+
+### Alerts & Triage
+Filtered alert queue with severity/risk scores, MITRE ATT&CK mappings, analyst playbooks, and evidence timelines.
+
+![MiniSOC Alerts and Triage](docs/images/alerts.png)
+
+### AI Investigation Summary
+Grounded incident brief citing exact evidence event IDs with an explicit human-verification banner.
+
+![MiniSOC Investigation Summary](docs/images/summary.png)
+
+### Triage Decision & Audit Trail
+Status/resolution controls, analyst notes, and append-only audit history including alert deduplication events.
+
+![MiniSOC Triage Decision and Audit Trail](docs/images/audit.png)
+
+---
+
 ## Architecture
 
 ```mermaid
