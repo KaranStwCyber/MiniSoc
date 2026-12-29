@@ -1,0 +1,19 @@
+[Unit]
+Description=MiniSOC Live Telemetry Collector Service
+After=network.target
+
+[Service]
+Type=simple
+User=minisoc
+Group=adm
+WorkingDirectory=/opt/minisoc
+EnvironmentFile=/opt/minisoc/.env
+ExecStart=/opt/minisoc/.venv/bin/minisoc run
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/minisoc/data
+
+[Install]
+WantedBy=multi-user.target

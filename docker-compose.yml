@@ -1,0 +1,17 @@
+services:
+  minisoc:
+    build: .
+    container_name: minisoc-server
+    env_file:
+      - .env
+    environment:
+      MINISOC_DB_URL: sqlite:////app/data/minisoc.db
+      MINISOC_API_HOST: 0.0.0.0
+      MINISOC_API_PORT: 8000
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./rules:/app/rules:ro
+      - ./config:/app/config:ro
+    command: ["minisoc", "api", "--host", "0.0.0.0", "--port", "8000"]
