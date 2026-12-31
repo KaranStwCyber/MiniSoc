@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime
+from pathlib import Path
 
 import pytest
 from sqlalchemy import text
@@ -32,8 +33,10 @@ def test_settings_env_overrides_nested_config() -> None:
 
 def test_resolved_watched_files_includes_windows_defaults(
     monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
 ) -> None:
     monkeypatch.setattr("minisoc.config.os.name", "nt")
+    monkeypatch.setattr("minisoc.config.Path.home", lambda: tmp_path)
     cfg = Settings(_env_file=None)
     watched = cfg.resolved_watched_files()
     assert any(path.endswith("hosts") for path in watched)
